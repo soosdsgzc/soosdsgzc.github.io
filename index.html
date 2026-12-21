@@ -71,7 +71,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:32p
 .hello{font-size:clamp(22px,2.24vw,34px);color:var(--ice);margin:0 0 22px;transform:rotate(-2deg);transform-origin:left center;white-space:nowrap}
 .hello span{font-size:1.15em}
 .hero h1{font-size:clamp(49px,5.22vw,79px);white-space:nowrap;line-height:1.22;letter-spacing:-.015em;transform:rotate(-1.2deg);text-shadow:2px 3px 0 #1b43ab}
-.hero h1 b{margin-right:.06em;font:400 1.16em/.8 Pop;display:inline-block;transform:rotate(-5deg)}
+
 .mark{position:relative}
 .mark svg{position:absolute;left:0;width:107%;top:95%;color:var(--ice);transform:rotate(-3deg)}
 .lead-in{font-size:clamp(17px,1.42vw,22px);line-height:1.8;margin:30px 0 32px;color:#f6f9ff;font-weight:450}
@@ -272,7 +272,6 @@ footer .headline{font-size:7.4vw;margin-top:17px}
 /* 四件作品与公众号文章 */
 :root{--link:#1644bd;--ink-rgb:7,27,53;--blue-rgb:38,90,255;--bg-rgb:255,249,231;--sun-rgb:255,244,121;--ice-rgb:89,249,238;--sea-rgb:69,239,223}
 button:disabled{opacity:.48;cursor:default}
-.hero h1 b{margin:0 .13em 0 .08em}
 #works{padding-bottom:clamp(82px,7.5vw,125px)}
 #works .title{margin-bottom:clamp(35px,4vw,64px)}
 .repo-link{gap:5px;font-size:clamp(16px,1.38vw,21px);font-weight:700}
@@ -442,8 +441,8 @@ button:disabled{opacity:.48;cursor:default}
   <span class="tap-help scribble">点一下试试<svg viewBox="0 0 88 52"><path d="M83 42Q33 56 9 7m0 15L8 6l19 6"/></svg></span>
  </div>
  <div class="hero-copy">
-  <p class="hello scribble"><span lang="en">Hi,</span> 我是龚志诚。</p>
-  <h1>我做 <b lang="en">AI</b> 产品，<br>也做<span class="mark">小游戏<svg aria-hidden="true" viewBox="0 0 160 21"><path d="M2 15Q78-3 157 8Q93 4 31 19L48 13Q23 15 2 20" fill="currentColor"/></svg></span>。</h1>
+  <p class="hello scribble"><span lang="en">Hi,</span> 我是龚志诚，AI 产品经理。</p>
+  <h1 aria-label="做点好用的，也做点好玩的。">做点好用的，<br>也做点<span class="mark">好玩<svg aria-hidden="true" viewBox="0 0 160 21"><path d="M2 15Q78-3 157 8Q93 4 31 19L48 13Q23 15 2 20" fill="currentColor"/></svg></span>的。</h1>
   <p class="lead-in">在「AI大白说」写产品和评测笔记。</p>
   <a class="cta press" href="#works">看项目 <svg class="icon"><use href="#down"/></svg></a>
   <a class="more" href="#writing">读文章 <svg class="icon"><use href="#down"/></svg></a>
