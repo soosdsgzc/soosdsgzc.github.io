@@ -144,7 +144,7 @@ summary .small{font:400 26px/1 Pen;color:#1b52e2;flex:none}
 summary .icon{margin-left:auto;transition:transform .23s}
 details[open] summary .icon{transform:rotate(45deg)}
 summary:hover,details[open] summary{color:#184dd3}
-.notelist details{border-bottom:2px solid var(--ink)}
+.notelist details{border-bottom:2px solid var(--ink);scroll-margin-top:clamp(24px,10vh,100px)}
 .notelist p,.who p,.prose p{line-height:1.95;font-size:clamp(16px,1.28vw,20px);text-wrap:pretty}
 .notelist p{margin:0 5% 22px 47px}
 .about{padding:clamp(96px,10vw,166px) 0;color:var(--bg)}
@@ -390,13 +390,13 @@ footer .headline{font-size:7.4vw;margin-top:17px}
  <path d="M9 52c49-76 6 58 37 1s-12 61 30 4 2 32 26 7q10-10 23-5"/>
  <g transform="rotate(-20,125,60)" stroke="#071b35"><path fill="#fff478" d="m128 58 19-11 83-1q21 10 1 19l-84 1Z"/><path d="m147 47 3 19m-2-10 66-1m3-9v19m6-19v19M138 53l1 8" /></g>
  </g></svg></div><div class="notelist">
- <details><summary><span class="small">01</span>什么时候值得加一个 AI 入口？<svg class="icon"><use href="#plus"/></svg></summary>
+ <details id="note-ai-entry"><summary><span class="small">01</span>什么时候值得加一个 AI 入口？<svg class="icon"><use href="#plus"/></svg></summary>
  <p>我会先把用户原来的路径走一遍。比如「导出上月账单」，选月份再点导出就能完成。让用户先输入一句话、等待回答、再确认日期，反而多了几步。</p>
  <p>把需求改成「找出这个月突然变贵的三项服务，并附上账单明细」，就值得试一次。计算差额交给程序，AI 负责理解提问和组织解释。测试时把两种路径放在一起，看用户多久能给出可核对的答案。</p></details>
- <details><summary><span class="small">02</span>给知识库出一套「答不上来」的题<svg class="icon"><use href="#plus"/></svg></summary>
+ <details id="note-evidence"><summary><span class="small">02</span>给知识库出一套「答不上来」的题<svg class="icon"><use href="#plus"/></svg></summary>
  <p>挑一个有标准答案的问题，做出三个版本。第一版保留最新文档，第二版只放过期文档，第三版拿掉关键段落。问题始终不变，这样就能看出回答究竟有没有跟着证据变化。</p>
  <p>我会分开记录两种错误。资料齐全却没有回答，影响效率。资料缺失却给了肯定答复，会误导用户。把两类错误混成一个平均分，很容易漏掉后者。</p></details>
- <details><summary><span class="small">03</span>工作流中，哪一步需要人确认？<svg class="icon"><use href="#plus"/></svg></summary>
+ <details id="note-confirmation"><summary><span class="small">03</span>工作流中，哪一步需要人确认？<svg class="icon"><use href="#plus"/></svg></summary>
  <p>起草一封邮件时，修改措辞可以撤销，发给外部收件人却很难收回。我的选择是先把草稿写完，在发送前一次展示收件人、正文和附件，让人能看清这次操作的影响。</p>
  <p>如果确认后收件人又变了，就让旧确认失效。测试时特意加入同名联系人、临时新增抄送、附件替换这三种情况，看系统能不能及时停下。</p></details>
  </div>
@@ -567,11 +567,16 @@ function route(){
  const routeKey=location.hash==='#/project/meeting/intent'?'#/project/meeting':location.hash;
  const c=cases.find(x=>routeKey==='#/project/'+x.id);
  if(c){showCase(c);return}
- if(!active)return;
+ const note=document.getElementById(location.hash.slice(1));
+ const readingNote=note?.matches('.notelist details');
+ if(!active&&!readingNote)return;
  $('#home').hidden=false;$('.skip').hidden=false;$('#case').hidden=true;
  $('#output').replaceChildren();
  active=null;document.title=baseTitle;
- if(returnTo&&location.hash!=='#contact'){
+ if(readingNote){
+  note.open=true;
+  note.scrollIntoView({behavior:'instant',block:'start'});
+ }else if(returnTo&&location.hash!=='#contact'){
   window.scrollTo({top:returnTo.link.getBoundingClientRect().top+scrollY-returnTo.offset,behavior:'instant'});returnTo.link.focus({preventScroll:true});
  }else (location.hash==='#contact'?$('#contact'):$('#works')).scrollIntoView({behavior:'instant'});
  returnTo=null;
