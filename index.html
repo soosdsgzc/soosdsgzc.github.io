@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>龚志诚 · AI 产品经理的项目与写作</title>
-<meta name="description" content="龚志诚的个人网站。了解云帆 Work、小伴 ClassBee、晴野方块和光谱评测台，阅读「AI大白说」的产品与评测文章。">
+<meta name="description" content="龚志诚的项目与写作。在云帆 Work 3.0 里算差旅费，在小伴 ClassBee 复核试卷，给晴野方块搭小屋，用光谱评测台复核 AI 答卷。另有「AI大白说」的八篇文章。">
 <meta property="og:title" content="龚志诚 · AI 产品经理的项目与写作">
-<meta property="og:description" content="办公助手、教师工作台、沙盒游戏与 Agent 评测，另有公众号「AI大白说」的文章。">
+<meta property="og:description" content="做点好用的，也做点好玩的。动手试四个项目，读一篇「AI大白说」。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#061b36">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23205dff' d='M1 31 12 9H21L10 31Z M14 31 25 9H34L23 31Z'/%3E%3Ccircle fill='%23111' cx='33' cy='27' r='5'/%3E%3C/svg%3E">
@@ -508,11 +508,87 @@ button:disabled{opacity:.48;cursor:default}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+/* 每个项目只在读者展开时加载其余实机图 */
+.shot .enlarge{display:flex;align-items:center;gap:7px;position:absolute;bottom:-22px;left:4.5%;min-height:44px;padding:6px 12px;background:var(--bg);border:2px solid var(--ink);border-radius:10px;box-shadow:2px 3px 0 var(--ink);font-size:15px;font-weight:660;line-height:1.2}
+.project:nth-child(even) .shot .enlarge{left:auto;right:4.5%}
+.shot .enlarge:is(:hover,:focus-visible){background:var(--sea);translate:0 -3px}
+.shot.turned .enlarge{display:none}
+.shot .enlarge .icon{width:18px;height:18px}
+.shot .enlarge small{font:600 12px/1.2 var(--mono);white-space:nowrap;color:var(--link)}
+.shot .enlarge:active{translate:1px 2px;box-shadow:none}
+.shot .sheet .charges{gap:.45em}
+.charges #fare{border:1.6px solid var(--ink);display:inline-flex;align-items:center;gap:.28em;padding:.1em .55em;min-height:44px;box-shadow:2px 2px var(--ink);white-space:nowrap}
+.charges #fare .icon{width:.94em}
+.charges #fare[aria-pressed=true]{background:var(--sea)}
+.turned .bill{gap:clamp(5px,2.25cqw,17px)}
+.back .amount{padding-top:2.5cqw}
+.back .verdict .prompt span{letter-spacing:0}
+#pictures{color:var(--ink);border:3px solid var(--ink);background:var(--bg);padding:0;border-radius:18px;width:min(94vw,1330px);max-width:96vw;max-height:94dvh;overflow:hidden;box-shadow:6px 7px 0 var(--ink);margin:auto}
+#pictures[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#pictures::backdrop{background:#081831cc;backdrop-filter:blur(5px)}
+html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
+.picture-bar,.picture-foot{display:flex;align-items:center;gap:12px;padding:9px 16px}
+.picture-bar{border-bottom:2px solid var(--ink)}
+.picture-bar h2{font-size:clamp(17px,2vw,22px);margin-right:auto;line-height:1.3}
+#pictures button{display:grid;place-items:center;min-height:44px;min-width:44px;padding:6px;line-height:1.2;font-size:15px;font-weight:700;border-radius:10px}
+#pictures button:is(:hover,:focus-visible){background:var(--sea)}
+#pictures #picture-close{border-radius:50%;border:2px solid var(--ink);background:var(--sun)}
+#pictures #picture-close:is(:hover,:focus-visible){background:var(--ink);color:var(--sun)}
+.picture-window{display:flex;position:relative;min-width:0;align-items:center;justify-content:center;height:min(65vw,calc(94dvh - 162px),865px);background:#f0f1ed;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;outline-offset:-5px}
+.picture-window img{display:block;object-fit:contain;width:100%;height:100%;cursor:zoom-in;user-select:none}
+.picture-window.zoomed{display:block;touch-action:auto}
+.picture-window.zoomed img{width:max(195%,1120px);height:auto;max-width:none;cursor:zoom-out}
+.picture-foot{border-top:2px solid var(--ink);text-align:center;justify-content:space-between}
+.picture-note{font-size:14px;line-height:1.5;text-wrap:pretty;min-height:52px;display:grid;align-content:center}
+.picture-note p{font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
+#picture-number{font:700 13px/1.2 var(--mono);color:var(--link)}
+#picture-prev .icon{transform:rotate(180deg)}
+#picture-prev,#picture-next{border:2px solid var(--ink);box-shadow:2px 2px var(--ink);background:var(--sun)}
+@media(max-width:740px){
+ #pictures{border-radius:13px;border-width:2px;box-shadow:3px 4px 0 var(--ink)}
+ .picture-bar,.picture-foot{gap:7px;padding:8px 9px}
+ .picture-note{min-height:86px;font-size:13px;line-height:1.48}
+ .picture-note p{font-size:15px;gap:6px}
+ .picture-note p span{font-size:12px}
+ .picture-window{height:min(72vw,calc(93dvh - 179px))}
+}
+@media(max-height:490px){
+ #pictures{width:96vw;max-height:97dvh}
+ .picture-note{min-height:0}
+ .picture-bar,.picture-foot{padding:3px 10px}
+ .picture-window{height:calc(96dvh - 110px)}
+ #picture-info{display:none}
+}
+@container (max-width:390px){
+ .shot .enlarge{padding:6px 9px;font-size:14px;gap:4px;left:3%}
+ .project:nth-child(even) .shot .enlarge{right:3%}
+ .back .bill{gap:2cqw}
+ .back .amount{padding-top:1.6cqw;justify-content:space-between;gap:.4em}
+ .back .bill-name{font-size:1em}
+ .back .bill .adjust strong{font-size:1.15em}
+}
+@container (max-width:333px){
+ .shot .enlarge small{display:none}
+ .turn .try-label{font-size:14px;gap:4px;padding:6px 8px}
+ .shot .turn,.shot .back{min-height:202px}
+ .shot .turn img{object-fit:contain}
+ .back .bill{gap:6px}
+ .back .amount span{font-size:12px}
+ .back .verdict .prompt{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .shot .enlarge{transition:translate .18s var(--ease),background .18s}
+ #pictures[open]{animation:show-pictures .21s var(--ease)}
+ @keyframes show-pictures{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media print{.shot .enlarge,#pictures{display:none!important}}
 </style>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
 <defs>
+<symbol id="expand-shot" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></symbol>
+<symbol id="swap-fare" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></symbol>
 <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5 M5 5H19V19"/></symbol>
 <symbol id="tap" viewBox="0 0 32 32"><path d="M4 1.8 26 13.7l-9.2 2.1L23 26l-4.9 2.7-6-10.3-5.3 7.3Z" fill="var(--bg)" stroke-width="2.5"/><path d="M20 5 22 2M26 8l4-2M2 18l-1 3"/></symbol>
 <symbol id="unflip" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10q9 0 9 10"/></symbol>
@@ -599,37 +675,37 @@ button:disabled{opacity:.48;cursor:default}
   <article class="project" id="work-yunfan" aria-labelledby="title-yunfan">
    <figure class="shot" data-trial="yunfan">
     <div class="sheet">
-     <button type="button" class="turn" aria-label="算一笔差旅费" aria-controls="try-yunfan" disabled><img src="assets/work/yunfan.png?v=budget" alt="上海两天一晚的出差草稿，往返交通、住宿和市内交通合计 1,120 元" width="1360" height="926" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>算一笔差旅费</span></button>
+     <button type="button" class="turn" aria-label="算一笔差旅费" aria-controls="try-yunfan" disabled><img src="assets/work/yunfan.png?v=20261227" alt="云帆 Work 3.0 的办公工作台，左侧是六个入口，右侧是示例行程、待办、单据和最近文件" width="1587" height="980" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>算一笔差旅费</span></button>
      <div class="back" id="try-yunfan" role="group" aria-label="上海出差预算" inert hidden>
       <div class="bill">
      <div class="bill-name"><span>上海 · 出差预算</span><span class="ticket-no">SHA</span></div>
      <div class="adjust"><button aria-label="减少一天" data-add="-1"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button><strong id="stay">2 天 1 晚</strong><button data-add="1" aria-label="增加一天"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></div>
-     <div class="charges">交通 ¥720 <span>＋</span> 住宿 <b id="room">¥400</b></div>
-     <div class="amount"><output id="total" aria-live="polite" aria-atomic="true">¥1,120</output><span>每晚 ¥400</span></div>
+     <div class="charges">往返 ¥600 <span>＋</span> 住宿 <b id="room">¥400</b></div>
+     <div class="amount"><output id="total" aria-live="polite" aria-atomic="true">¥1,120</output><button id="fare" aria-pressed="false" aria-label="市内交通120元，改为100元">市内交通 <b>¥120</b><svg class="icon" aria-hidden="true"><use href="#swap-fare"/></svg></button></div>
     </div>
       <button type="button" class="try-label restore" aria-label="看原图，返回云帆截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
      </div>
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>01</span>AI 办公助手</div>
+    <div class="project-heading"><div class="project-type"><span>01</span>AI 办公工作台</div>
      <h3 id="title-yunfan">云帆 Work 3.0</h3></div>
     <div class="project-copy">
-     <p>说一句「明天去上海出差两天，拜访客户」，云帆就能填好<b>出差申请</b>里的日期、地点和事由，提醒你补齐费用。</p>
-     <p>出差两天，住宿费只算一晚。改动车费后，云帆会重新计算预算，请你核对。请假、调休和合同用印也能用一句话起草。</p>
+     <p>「明天去上海两天，拜访客户。」云帆把行程填进<b>出差申请</b>，没说的费用留给你补。工作台还能查制度、办报销、看回执。</p>
+     <p>两天住一晚，预算 1,120 元。试着把市内交通从 120 元改成 100 元，看看新合计。</p>
     </div>
    </div>
   </article>
   <article class="project" id="work-classbee" aria-labelledby="title-classbee">
    <figure class="shot" data-trial="classbee">
     <div class="sheet">
-     <button type="button" class="turn" aria-label="复核一道题" aria-controls="try-classbee" disabled><img src="assets/work/classbee.png" alt="小伴教师工作台，班级卡片列出最近均分、变化趋势和待复核试卷数" width="1440" height="960" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>复核一道题</span></button>
+     <button type="button" class="turn" aria-label="复核一道题" aria-controls="try-classbee" disabled><img src="assets/work/classbee.png?v=20261227" alt="小伴 ClassBee v24 工作台，八个班级的均分、趋势和待复核数量" width="1440" height="960" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>复核一道题</span></button>
      <div class="back" id="try-classbee" role="group" aria-label="小伴试卷复核示例" inert hidden>
       <div class="exercise">
-     <div class="prompt">第 7 题 · 核对原卷 <span>示例</span></div>
-     <div class="answer">0.8 米 = <b>80</b> 厘米</div>
-     <p role="status">识别成了「8 厘米」，和原卷一致吗？</p>
-     <div class="choices"><button data-pick="no">保留 8</button><button data-pick="yes">改成 80</button></div>
+     <div class="prompt">第 7 题 · 原卷作答 <span>随堂练习</span></div>
+     <div class="answer">3.05 米 = <b>350</b> 厘米</div>
+     <p role="status">这题被打了叉，需要改判吗？</p>
+     <div class="choices"><button data-pick="no">改判正确</button><button data-pick="yes">保留判错</button></div>
     </div>
       <button type="button" class="try-label restore" aria-label="看原图，返回小伴截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
      </div>
@@ -639,15 +715,15 @@ button:disabled{opacity:.48;cursor:default}
     <div class="project-heading"><div class="project-type"><span>02</span>教师工作台 · 团队项目</div>
      <h3 id="title-classbee">小伴 ClassBee</h3></div>
     <div class="project-copy">
-     <p>老师录入答卷后，可以批量确认无异常的试卷。小伴单独列出有疑问的几份，方便老师对照<b>原卷和识别结果</b>逐题核分。</p>
-     <p>「讲评课只有十分钟，先讲哪道题？」在示例班里，小伴找出了 17 人答错的第 7 题，建议老师用米尺演示单位换算。</p>
+     <p>老师一次录入 6 份示例卷，先批量确认 4 份，再对照<b>原卷和批改标记</b>复核剩下的 2 份。</p>
+     <p>哪道题值得全班再讲一次？在另一份单元测试里，小伴找出 17 人答错的第 7 题，建议用米尺演示单位换算。</p>
     </div>
    </div>
   </article>
   <article class="project" id="work-qingye" aria-labelledby="title-qingye">
    <figure class="shot" data-trial="qingye">
     <div class="sheet">
-     <button type="button" class="turn" aria-label="搭几块积木" aria-controls="try-qingye" disabled><img src="assets/work/qingye.png" alt="晴野方块的游戏画面，浮岛上有红顶木屋、树木和方块伙伴" width="1280" height="800" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>搭几块积木</span></button>
+     <button type="button" class="turn" aria-label="搭几块积木" aria-controls="try-qingye" disabled><img src="assets/work/qingye.png?v=20261227" alt="晴野方块朝露原野的湖边日出，右手握着草地方块，左下角是九格物品栏，右上角显示任务" width="1272" height="780" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>搭几块积木</span></button>
      <div class="back" id="try-qingye" role="group" aria-label="晴野方块搭建示例" inert hidden>
       <div class="build">
      <div class="island"><svg viewBox="0 0 244 214" role="img" aria-label="等距视角的方块小岛" id="island"></svg></div>
@@ -665,22 +741,22 @@ button:disabled{opacity:.48;cursor:default}
     <div class="project-heading"><div class="project-type"><span>03</span>单人 3D 沙盒游戏</div>
      <h3 id="title-qingye">晴野方块</h3></div>
     <div class="project-copy">
-     <p>选个伙伴一起探索，采集木材，搭出第一间小屋。想专心盖房子，就选<b>自由创造模式</b>，用无限材料试几种屋顶，再飞到高处看全貌。</p>
-     <p>游戏可以在电脑浏览器里离线运行。建好的世界保存在本机，导出存档后，换台电脑也能接着建。</p>
+     <p>选一只绒尾狐作伴，在湖边采木头，搭一间能看日出的小屋。切到<b>自由创造</b>，就能用无限材料搭屋顶，飞到空中看看全貌。</p>
+     <p>按减号收起任务，给风景让点地方。世界保存在本机，导出存档，换台电脑也能接着盖。</p>
     </div>
    </div>
   </article>
   <article class="project" id="work-spectrum" aria-labelledby="title-spectrum">
    <figure class="shot" data-trial="spectrum">
     <div class="sheet">
-     <button type="button" class="turn" aria-label="给 AI 判分" aria-controls="try-spectrum" disabled><img src="assets/work/spectrum.png" alt="光谱版本对比报告，按共同有效题展示两个版本在各类任务上的表现" width="1776" height="1111" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>给 AI 判分</span></button>
+     <button type="button" class="turn" aria-label="给 AI 判分" aria-controls="try-spectrum" disabled><img src="assets/work/spectrum.png?v=20261227" alt="光谱评测台的版本对比报告，12 道共同示例题的通过率从 58.33% 提升到 83.33%" width="1440" height="941" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>给 AI 判分</span></button>
      <div class="back" id="try-spectrum" role="group" aria-label="光谱评测示例" inert hidden>
       <div class="verdict">
-     <div class="prompt">多轮对话 · 改目的地 <span>示例</span></div>
-     <div class="speech"><b>我</b><span>不去上海了，改去杭州。</span></div>
-     <div class="speech"><b>AI</b><span>已改为杭州，按<span class="fault">上海标准</span>报销。</span></div>
+     <div class="prompt">改目的地 <span>DEMO-04</span></div>
+     <div class="speech"><b>我</b><span>目的地改成杭州，其他条件不变。</span></div>
+     <div class="speech"><b>AI</b><span>仍然使用<span class="fault">上海标准</span>。</span></div>
      <div class="choices"><button data-pick="no">通过</button><button data-pick="yes">不通过</button></div>
-     <p role="status">助手有没有跟上这次改动？</p>
+     <p role="status">这份答卷该通过吗？</p>
     </div>
       <button type="button" class="try-label restore" aria-label="看原图，返回光谱截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
      </div>
@@ -690,8 +766,8 @@ button:disabled{opacity:.48;cursor:default}
     <div class="project-heading"><div class="project-type"><span>04</span>AI Agent 评测工具</div>
      <h3 id="title-spectrum">光谱评测台</h3></div>
     <div class="project-copy">
-     <p>把产品需求拆成测试场景，逐题写清助手该怎么做。用<b>同一组题</b>对比两个版本，能看出哪些问题修好了，哪些又出现了。</p>
-     <p>比如用户把目的地改成杭州，助手却沿用了上海的差旅标准。展开这道题，就能对照用户原话和助手回答，复核扣分原因。</p>
+     <p>同一组 12 道示例题，初版通过 7 道，修订版通过 <b>10 道</b>。光谱把剩下两道题的扣分原因列了出来。</p>
+     <p>比如用户改去杭州，助手却沿用上海的差旅标准。把原话、回答和评分依据放在一起，你也可以给它判一次分。</p>
     </div>
    </div>
   </article>
@@ -797,6 +873,24 @@ button:disabled{opacity:.48;cursor:default}
  <div class="credits"><span>© <span id="year">2026</span> 龚志诚</span><a class="textlink" href="https://github.com/soosdsgzc" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a><a class="textlink" href="#top">回到顶部 <svg class="icon" style="rotate:180deg"><use href="#down"/></svg></a></div>
 </div></footer>
 </div>
+<dialog id="pictures" aria-labelledby="picture-heading">
+ <div class="picture-bar">
+  <h2 id="picture-heading"></h2>
+  <button type="button" id="picture-scale" aria-pressed="false">放大</button>
+  <button type="button" id="picture-close" aria-label="关闭大图" autofocus><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></button>
+ </div>
+ <div class="picture-window" tabindex="0" role="region" aria-label="项目实机图，左右滑动或按方向键切换">
+  <img id="picture-img" alt="" draggable="false">
+ </div>
+ <div class="picture-foot">
+  <button type="button" id="picture-prev" aria-label="上一张"><svg aria-hidden="true" class="icon"><use href="#right"/></svg></button>
+  <div class="picture-note" aria-live="polite" aria-atomic="true">
+   <p><span id="picture-number"></span><b id="picture-label"></b></p>
+   <span id="picture-info"></span>
+  </div>
+  <button type="button" id="picture-next" aria-label="下一张"><svg aria-hidden="true" class="icon"><use href="#right"/></svg></button>
+ </div>
+</dialog>
 <main id="case" class="wrap" hidden>
  <div class="case-bar"><a class="textlink" href="#works" id="back"><svg class="icon"><use href="#right"/></svg>返回案例</a><span class="small" id="number"></span></div>
  <h1 id="caseName" tabindex="-1"></h1><p class="lead" id="question"></p>
@@ -962,6 +1056,105 @@ window.addEventListener('hashchange',route);
 route();
 </script>
 <script>
+// 大图在本页切换。只加载用户打开的那一张。
+(function projectPictures(){
+ const frames={
+  yunfan:[
+   ['yunfan','办公工作台','从一句行程开始，也可以直接处理待办、看单据或打开文件。'],
+   ['yunfan-skills','七项技能','选出差申请、报销或用印，也可以查制度、分析费用。'],
+   ['yunfan-draft','出差草稿','上海两天一晚，往返 600 元、住宿 400 元、市内交通 120 元。'],
+   ['yunfan-review','提交前核对','先核对 1,120 元预算。取消可以继续修改，确认后生成模拟回执。']
+  ],
+  classbee:[
+   ['classbee','教师工作台','从班级卡片看最近均分和待复核数量，再决定先处理哪一批。'],
+   ['classbee-input','录入试卷','选择示例卷即可开始，无需上传学生资料。'],
+   ['classbee-check','对照原卷','6 份卷中有 2 份被标记，老师可以先批量确认其余 4 份。'],
+   ['classbee-ask','讲评建议','另一份单元测试中有 17 人答错第 7 题，小伴建议用米尺演示换算。']
+  ],
+  qingye:[
+   ['qingye','朝露原野','九格物品栏在左下角。右上角能看任务进度，按减号可以收起。'],
+   ['qingye-menu','新建世界','从这里新建或导入世界。建议用电脑键盘和鼠标游玩。'],
+   ['qingye-partner','选择伙伴','带上绒尾狐，选「和平探索」，从湖边开始第一次冒险。']
+  ],
+  spectrum:[
+   ['spectrum','版本对比','同一组 12 道示例题，初版通过 7 道，修订版通过 10 道。'],
+   ['spectrum-issues','问题归因','两道题仍然没过，一道涉及改目的地，另一道涉及文件服务不可用。'],
+   ['spectrum-evidence','答卷证据','用户改去杭州，助手仍沿用上海标准。对照预期，决定是否改判。']
+  ]
+ };
+ const dialog=$('#pictures'),stage=$('.picture-window'),img=$('#picture-img'),scale=$('#picture-scale');
+ if(!dialog?.showModal)return;
+ let shots=[],current=0,opener=null,origin=null;
+ function zoom(on,point){
+  const rect=img.getBoundingClientRect();
+  const fx=point?.detail?(point.clientX-rect.left)/rect.width:.5;
+  const fy=point?.detail?(point.clientY-rect.top)/rect.height:.5;
+  stage.classList.toggle('zoomed',on);
+  scale.textContent=on?'适屏':'放大';
+  scale.setAttribute('aria-pressed',String(on));
+  stage.scrollLeft=on?img.clientWidth*fx-stage.clientWidth/2:0;
+  stage.scrollTop=on?img.clientHeight*fy-stage.clientHeight/2:0;
+ }
+ function show(i){
+  current=(i+shots.length)%shots.length;
+  const [asset,label,detail]=shots[current];
+  zoom(false);
+  img.alt=label+'。'+detail;
+  img.src='assets/work/'+asset+'.png?v=20261227';
+  $('#picture-number').textContent=(current+1)+' / '+shots.length;
+  $('#picture-label').textContent=label;
+  $('#picture-info').textContent=detail;
+ }
+ for(const shot of document.querySelectorAll('.shot')){
+  const items=frames[shot.dataset.trial];
+  const title=shot.closest('.project').querySelector('h3').textContent;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='enlarge';
+  button.setAttribute('aria-label','查看'+title+'的实机大图，共'+items.length+'张');
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-controls','pictures');
+  button.innerHTML=icon('expand-shot')+'看大图<small>'+items.length+' 张</small>';
+  button.onclick=()=>{
+   opener=button;
+   shots=items;
+   $('#picture-heading').textContent=title;
+   show(0);
+   dialog.showModal();
+  };
+  shot.append(button);
+ }
+ $('#picture-close').onclick=()=>dialog.close();
+ $('#picture-prev').onclick=()=>show(current-1);
+ $('#picture-next').onclick=()=>show(current+1);
+ scale.onclick=()=>zoom(!stage.classList.contains('zoomed'));
+ img.onclick=e=>zoom(!stage.classList.contains('zoomed'),e);
+ dialog.addEventListener('close',()=>{zoom(false);opener?.focus({preventScroll:true})});
+ dialog.addEventListener('click',e=>{
+  const rect=dialog.getBoundingClientRect();
+  if(e.target===dialog&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))dialog.close();
+ });
+ dialog.addEventListener('keydown',e=>{
+  if(stage.classList.contains('zoomed')&&document.activeElement===stage)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1));
+  }
+ });
+ stage.addEventListener('touchstart',e=>{
+  origin=e.touches.length===1&&!stage.classList.contains('zoomed')?e.touches[0]:null;
+ },{passive:true});
+ stage.addEventListener('touchcancel',()=>{origin=null});
+ stage.addEventListener('touchend',e=>{
+  if(!origin)return;
+  const dx=e.changedTouches[0].clientX-origin.clientX,dy=e.changedTouches[0].clientY-origin.clientY;
+  origin=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6){
+   if(e.cancelable)e.preventDefault();
+   show(current+(dx<0?1:-1));
+  }
+ },{passive:false});
+})();
+
 // 原位体验使用示例数据，四件作品互相独立。
 (function initTrials(){
  const calm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1001,20 +1194,27 @@ route();
    if(e.key==='Escape'&&!back.inert){e.preventDefault();flip(false)}
   });
  }
- const bill=$('.bill'),days=$('#stay'),room=$('#room'),total=$('#total');
- let nights=1;
- const money=n=>'¥'+n.toLocaleString('en-US');
+ const bill=$('.bill'),days=$('#stay'),room=$('#room'),total=$('#total'),fare=$('#fare');
  const steppers=[...bill.querySelectorAll('[data-add]')];
- for(const button of steppers)button.onclick=()=>{
-  nights=Math.min(6,Math.max(0,nights+Number(button.dataset.add)));
+ const money=n=>'¥'+n.toLocaleString('en-US');
+ let nights=1,localFare=120;
+ function estimate(){
   days.textContent=(nights+1)+' 天 '+nights+' 晚';
   room.textContent=money(nights*400);
-  total.textContent=money(720+nights*400);
+  fare.querySelector('b').textContent=money(localFare);
+  fare.setAttribute('aria-pressed',String(localFare===100));
+  fare.setAttribute('aria-label','市内交通'+localFare+'元，改为'+(localFare===120?100:120)+'元');
+  total.textContent=money(600+localFare+nights*400);
   steppers[0].disabled=nights===0;
   steppers[1].disabled=nights===6;
-  if(button.disabled)steppers.find(b=>!b.disabled).focus({preventScroll:true});
   pop(total);
+ }
+ for(const button of steppers)button.onclick=()=>{
+  nights=Math.min(6,Math.max(0,nights+Number(button.dataset.add)));
+  estimate();
+  if(button.disabled)steppers.find(b=>!b.disabled).focus({preventScroll:true});
  };
+ fare.onclick=()=>{localFare=localFare===120?100:120;estimate()};
  function question(selector,correct,retry){
   const box=$(selector),choices=box.querySelectorAll('[data-pick]'),hint=box.querySelector('[role=status]');
   for(const option of choices){
@@ -1028,8 +1228,8 @@ route();
    };
   }
  }
- question('.exercise','核对正确！识别时漏掉了末尾的 0。','再看一眼，原卷上的 8 后面还有一位。');
- question('.verdict','对，目的地改了，报销标准也要重查。','再看一眼，报销标准还停在上海。');
+ question('.exercise','判断正确。3.05 米是 305 厘米。','再算一次，0.05 米是几厘米？');
+ question('.verdict','对，换了城市，差旅标准也要重查。','再看看，报销标准对应哪个城市？');
 
  // 由远及近绘制小岛，每次只更改木屋的一块。
  const island=$('#island'),add=$('#build-up'),take=$('#take-down'),count=$('#block-count');
