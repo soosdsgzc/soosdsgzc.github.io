@@ -282,7 +282,10 @@ button:disabled{opacity:.48;cursor:default}
 .project-text{min-width:0}
 .project-type{display:flex;align-items:center;gap:14px;font-size:clamp(15px,1.12vw,17px);letter-spacing:.05em;font-weight:650}
 .project-type span{display:inline-block;font:400 22px/1 Pop,var(--mono);letter-spacing:.025em;padding:4px 10px 5px;background:var(--sun);border:2px solid var(--ink);border-radius:5px;box-shadow:2px 2px var(--ink);transform:rotate(-5deg)}
-.project h3{font-size:clamp(32px,3.22vw,49px);line-height:1.24;letter-spacing:-.015em;margin:18px 0}
+.project h3{font-size:clamp(32px,3.22vw,49px);line-height:1.24;letter-spacing:-.015em;margin:18px 0 7px}
+.project-updated{display:flex;align-items:center;gap:6px;margin-bottom:16px;color:#164455;font-size:14px;line-height:1.5;font-weight:500}
+.project-updated .icon{width:16px;height:16px}
+.project-updated time{font-variant-numeric:tabular-nums;letter-spacing:.025em;white-space:nowrap}
 .project-copy{font-size:clamp(16px,1.32vw,19px);line-height:1.83;letter-spacing:.015em;text-wrap:pretty}
 .project-copy p+p{margin-top:13px}
 .project-copy b{font-weight:680}
@@ -326,7 +329,8 @@ button:disabled{opacity:.48;cursor:default}
  .project,.project:nth-child(even){grid-template-columns:1fr 1fr;column-gap:5%}
  .project-copy{line-height:1.68;font-size:16px}
  .project-type{gap:11px;font-size:14px}
- .project h3{margin:14px 0;font-size:31px}
+ .project h3{margin:14px 0 5px;font-size:31px}
+ .project-updated{margin-bottom:12px;font-size:13px}
  .project-copy p+p{margin-top:10px}
  .project-type span{font-size:18px;padding:4px 8px}
  .notebook{grid-template-columns:32% 1fr}
@@ -339,7 +343,8 @@ button:disabled{opacity:.48;cursor:default}
  .project-text{display:contents}
  .project-heading{grid-area:heading}
  .project-type{gap:12px;letter-spacing:.035em}
- .project h3{font-size:clamp(28px,7.6vw,36px);margin:12px 0 25px}
+ .project h3{font-size:clamp(28px,7.6vw,36px);margin:12px 0 5px}
+ .project-updated{margin-bottom:26px}
  .project:nth-child(n) .shot{grid-area:shot}
  .project-copy{grid-area:description;margin-top:43px;line-height:1.76;letter-spacing:.01em}
  .project-copy p+p{margin-top:9px}
@@ -616,6 +621,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
 <defs>
+<symbol id="updated-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="expand-shot" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></symbol>
 <symbol id="swap-fare" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></symbol>
 <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5 M5 5H19V19"/></symbol>
@@ -721,7 +727,8 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
    </figure>
    <div class="project-text">
     <div class="project-heading"><div class="project-type"><span>01</span>氢能可研报告工作台</div>
-     <h3 id="title-hydrogen">氢研</h3></div>
+     <h3 id="title-hydrogen">氢研</h3>
+     <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T20:12:39+08:00" title="北京时间（UTC+8）">2026-12-27 20:12</time></div></div>
     <div class="project-copy">
      <p>九章报告，上次写完了六章。再打开鄂尔多斯的示例，氢研会<b>保留前六章</b>，从「财务评价」接着写。</p>
      <p>也可以从头起草。用虚构需求核对大纲、调整小节顺序。九章齐了，就能导出由本地模板生成的 Word 工作稿。</p>
@@ -747,7 +754,8 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
    </figure>
    <div class="project-text">
     <div class="project-heading"><div class="project-type"><span>02</span>单人 3D 沙盒游戏</div>
-     <h3 id="title-qingye">晴野方块</h3></div>
+     <h3 id="title-qingye">晴野方块</h3>
+     <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T19:55:31+08:00" title="北京时间（UTC+8）">2026-12-27 19:55</time></div></div>
     <div class="project-copy">
      <p>选一只绒尾狐作伴，在湖边采木头，搭一间能看日出的小屋。切到<b>自由创造</b>，就能用无限材料搭屋顶，飞到空中看看全貌。</p>
      <p>按减号收起任务，潜水时留意左上角的氧气槽。按 Esc 导出世界备份，换台电脑也能接着盖。</p>
@@ -771,7 +779,8 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
    </figure>
    <div class="project-text">
     <div class="project-heading"><div class="project-type"><span>03</span>AI 办公工作台</div>
-     <h3 id="title-yunfan">云帆 Work 3.0</h3></div>
+     <h3 id="title-yunfan">云帆 Work 3.0</h3>
+     <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T19:30:07+08:00" title="北京时间（UTC+8）">2026-12-27 19:30</time></div></div>
     <div class="project-copy">
      <p>「明天去上海两天，拜访客户。」云帆把行程填进<b>出差申请</b>，没说的费用留给你补。工作台还能查制度、办报销、看回执。</p>
      <p>两天住一晚，预算 1,120 元。把市内交通从 120 元改成 100 元，重新核对后才会生成模拟回执。</p>
@@ -796,7 +805,8 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
    </figure>
    <div class="project-text">
     <div class="project-heading"><div class="project-type"><span>04</span>AI Agent 评测工具</div>
-     <h3 id="title-spectrum">光谱评测台</h3></div>
+     <h3 id="title-spectrum">光谱评测台</h3>
+     <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-21T21:51:53+08:00" title="北京时间（UTC+8）">2026-12-21 21:51</time></div></div>
     <div class="project-copy">
      <p>同一组 12 道人工编写的示例题，初版通过 7 道，修订版通过 <b>10 道</b>。还有哪两题没过？</p>
      <p>比如用户改去杭州，助手却沿用上海的差旅标准。把原话、回答和评分依据放在一起，你也可以给它判一次分。</p>
@@ -820,7 +830,8 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
    </figure>
    <div class="project-text">
     <div class="project-heading"><div class="project-type"><span>05</span>教师工作台 · 团队项目</div>
-     <h3 id="title-classbee">小伴 ClassBee</h3></div>
+     <h3 id="title-classbee">小伴 ClassBee</h3>
+     <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-18T16:09:01+08:00" title="北京时间（UTC+8）">2026-12-18 16:09</time></div></div>
     <div class="project-copy">
      <p>6 份示例卷，4 份可以批量确认。另 2 份要对照<b>原卷和批改标记</b>，其中一份满分卷也可能漏标了错题。</p>
      <p>复核完，6 人里有 3 人答错第 7 题。小伴建议拿一把米尺，讲清楚 3.05 米为什么是 305 厘米。</p>
