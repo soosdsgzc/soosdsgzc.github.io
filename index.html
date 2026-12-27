@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>龚志诚 · AI 产品经理的项目与写作</title>
-<meta name="description" content="龚志诚的项目与写作。用云帆 Work 3.0 算差旅费，在小伴 ClassBee 复核试卷，在晴野方块搭小屋，用光谱评测台给 AI 判分，用氢研续写可研报告。另有「AI大白说」的八篇文章。">
+<meta name="description" content="龚志诚的项目与写作。用氢研续写可研报告，在晴野方块搭小屋，用云帆 Work 3.0 算差旅费，用光谱评测台给 AI 判分，在小伴 ClassBee 复核试卷。另有「AI大白说」的八篇文章。">
 <meta property="og:title" content="龚志诚 · AI 产品经理的项目与写作">
 <meta property="og:description" content="做点好用的，也做点好玩的。动手试五个项目，读一篇「AI大白说」。">
 <meta property="og:type" content="website">
@@ -701,51 +701,30 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
 <section id="works" aria-labelledby="work-heading"><div class="wrap">
  <div class="title"><span class="eyebrow" lang="en">Selected work</span><h2 class="headline" id="work-heading">精选项目</h2></div>
  <div class="showcase" id="links" tabindex="-1">
-  <article class="project" id="work-yunfan" aria-labelledby="title-yunfan">
-   <figure class="shot" data-trial="yunfan">
+  <article class="project" id="work-hydrogen" aria-labelledby="title-hydrogen">
+   <figure class="shot" data-trial="hydrogen">
     <div class="sheet">
-     <button type="button" class="turn" aria-label="算一笔差旅费" aria-controls="try-yunfan" disabled><img src="assets/work/yunfan.png?v=20261227" alt="云帆 Work 3.0 的办公工作台，左侧是六个入口，右侧是示例行程、待办、单据和最近文件" width="1587" height="980" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>算一笔差旅费</span></button>
-     <div class="back" id="try-yunfan" role="group" aria-label="上海出差预算" inert hidden>
-      <div class="bill">
-     <div class="bill-name"><span>上海 · 出差预算</span><span class="ticket-no">SHA</span></div>
-     <div class="adjust"><button aria-label="减少一天" data-add="-1"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button><strong id="stay">2 天 1 晚</strong><button data-add="1" aria-label="增加一天"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></div>
-     <div class="charges">往返 ¥600 <span>＋</span> 住宿 <b id="room">¥400</b></div>
-     <div class="amount"><output id="total" aria-live="polite" aria-atomic="true">¥1,120</output><button id="fare" aria-pressed="false" aria-label="市内交通120元，改为100元">市内交通 <b>¥120</b><svg class="icon" aria-hidden="true"><use href="#swap-fare"/></svg></button></div>
-    </div>
-      <button type="button" class="try-label restore" aria-label="看原图，返回云帆截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
+     <button type="button" class="turn" aria-label="续写后三章" aria-controls="try-hydrogen" disabled><img src="assets/work/hydrogen.png?v=20261227" alt="氢研工作台，鄂尔多斯风光制氢示例已完成六章，等待续写" width="1392" height="869" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>续写后三章</span></button>
+     <div class="back" id="try-hydrogen" role="group" aria-label="氢研九章报告续写示例" inert hidden>
+      <div class="draft">
+       <div class="prompt">鄂尔多斯 · 风光制氢<span id="chapter-count">6 / 9 章</span></div>
+       <div class="chapter-pages" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+       <p id="chapter-note" role="status" aria-atomic="true">前六章已保留，从第七章接着写。</p>
+       <div class="draft-actions">
+        <button type="button" id="resume-draft">继续生成剩余 3 章</button>
+        <button type="button" id="restart-draft" hidden>再试一次</button>
+       </div>
+      </div>
+      <button type="button" class="try-label restore" aria-label="看原图，返回氢研截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
      </div>
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>01</span>AI 办公工作台</div>
-     <h3 id="title-yunfan">云帆 Work 3.0</h3></div>
+    <div class="project-heading"><div class="project-type"><span>01</span>氢能可研报告工作台</div>
+     <h3 id="title-hydrogen">氢研</h3></div>
     <div class="project-copy">
-     <p>「明天去上海两天，拜访客户。」云帆把行程填进<b>出差申请</b>，没说的费用留给你补。工作台还能查制度、办报销、看回执。</p>
-     <p>两天住一晚，预算 1,120 元。把市内交通从 120 元改成 100 元，重新核对后才会生成模拟回执。</p>
-    </div>
-   </div>
-  </article>
-  <article class="project" id="work-classbee" aria-labelledby="title-classbee">
-   <figure class="shot" data-trial="classbee">
-    <div class="sheet">
-     <button type="button" class="turn" aria-label="复核一道题" aria-controls="try-classbee" disabled><img src="assets/work/classbee.png?v=20261227" alt="小伴 ClassBee v24 工作台，八个班级的均分、趋势和待复核数量" width="1440" height="960" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>复核一道题</span></button>
-     <div class="back" id="try-classbee" role="group" aria-label="小伴试卷复核示例" inert hidden>
-      <div class="exercise">
-     <div class="prompt">第 7 题 · 原卷作答 <span>随堂练习</span></div>
-     <div class="answer">3.05 米 = <b>350</b> 厘米</div>
-     <p role="status">这题被打了叉，需要改判吗？</p>
-     <div class="choices"><button data-pick="no">改判正确</button><button data-pick="yes">保留判错</button></div>
-    </div>
-      <button type="button" class="try-label restore" aria-label="看原图，返回小伴截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
-     </div>
-    </div>
-   </figure>
-   <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>02</span>教师工作台 · 团队项目</div>
-     <h3 id="title-classbee">小伴 ClassBee</h3></div>
-    <div class="project-copy">
-     <p>6 份示例卷，4 份可以批量确认。另 2 份要对照<b>原卷和批改标记</b>，其中一份满分卷也可能漏标了错题。</p>
-     <p>复核完，6 人里有 3 人答错第 7 题。小伴建议拿一把米尺，讲清楚 3.05 米为什么是 305 厘米。</p>
+     <p>九章报告，上次写完了六章。再打开鄂尔多斯的示例，氢研会<b>保留前六章</b>，从「财务评价」接着写。</p>
+     <p>也可以从头起草。用虚构需求核对大纲、调整小节顺序。九章齐了，就能导出由本地模板生成的 Word 工作稿。</p>
     </div>
    </div>
   </article>
@@ -767,11 +746,35 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>03</span>单人 3D 沙盒游戏</div>
+    <div class="project-heading"><div class="project-type"><span>02</span>单人 3D 沙盒游戏</div>
      <h3 id="title-qingye">晴野方块</h3></div>
     <div class="project-copy">
      <p>选一只绒尾狐作伴，在湖边采木头，搭一间能看日出的小屋。切到<b>自由创造</b>，就能用无限材料搭屋顶，飞到空中看看全貌。</p>
      <p>按减号收起任务，潜水时留意左上角的氧气槽。按 Esc 导出世界备份，换台电脑也能接着盖。</p>
+    </div>
+   </div>
+  </article>
+  <article class="project" id="work-yunfan" aria-labelledby="title-yunfan">
+   <figure class="shot" data-trial="yunfan">
+    <div class="sheet">
+     <button type="button" class="turn" aria-label="算一笔差旅费" aria-controls="try-yunfan" disabled><img src="assets/work/yunfan.png?v=20261227" alt="云帆 Work 3.0 的办公工作台，左侧是六个入口，右侧是示例行程、待办、单据和最近文件" width="1587" height="980" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>算一笔差旅费</span></button>
+     <div class="back" id="try-yunfan" role="group" aria-label="上海出差预算" inert hidden>
+      <div class="bill">
+     <div class="bill-name"><span>上海 · 出差预算</span><span class="ticket-no">SHA</span></div>
+     <div class="adjust"><button aria-label="减少一天" data-add="-1"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button><strong id="stay">2 天 1 晚</strong><button data-add="1" aria-label="增加一天"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></div>
+     <div class="charges">往返 ¥600 <span>＋</span> 住宿 <b id="room">¥400</b></div>
+     <div class="amount"><output id="total" aria-live="polite" aria-atomic="true">¥1,120</output><button id="fare" aria-pressed="false" aria-label="市内交通120元，改为100元">市内交通 <b>¥120</b><svg class="icon" aria-hidden="true"><use href="#swap-fare"/></svg></button></div>
+    </div>
+      <button type="button" class="try-label restore" aria-label="看原图，返回云帆截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
+     </div>
+    </div>
+   </figure>
+   <div class="project-text">
+    <div class="project-heading"><div class="project-type"><span>03</span>AI 办公工作台</div>
+     <h3 id="title-yunfan">云帆 Work 3.0</h3></div>
+    <div class="project-copy">
+     <p>「明天去上海两天，拜访客户。」云帆把行程填进<b>出差申请</b>，没说的费用留给你补。工作台还能查制度、办报销、看回执。</p>
+     <p>两天住一晚，预算 1,120 元。把市内交通从 120 元改成 100 元，重新核对后才会生成模拟回执。</p>
     </div>
    </div>
   </article>
@@ -800,30 +803,27 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </div>
   </article>
-  <article class="project" id="work-hydrogen" aria-labelledby="title-hydrogen">
-   <figure class="shot" data-trial="hydrogen">
+  <article class="project" id="work-classbee" aria-labelledby="title-classbee">
+   <figure class="shot" data-trial="classbee">
     <div class="sheet">
-     <button type="button" class="turn" aria-label="续写后三章" aria-controls="try-hydrogen" disabled><img src="assets/work/hydrogen.png?v=20261227" alt="氢研工作台，鄂尔多斯风光制氢示例已完成六章，等待续写" width="1392" height="869" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>续写后三章</span></button>
-     <div class="back" id="try-hydrogen" role="group" aria-label="氢研九章报告续写示例" inert hidden>
-      <div class="draft">
-       <div class="prompt">鄂尔多斯 · 风光制氢<span id="chapter-count">6 / 9 章</span></div>
-       <div class="chapter-pages" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
-       <p id="chapter-note" role="status" aria-atomic="true">前六章已保留，从第七章接着写。</p>
-       <div class="draft-actions">
-        <button type="button" id="resume-draft">继续生成剩余 3 章</button>
-        <button type="button" id="restart-draft" hidden>再试一次</button>
-       </div>
-      </div>
-      <button type="button" class="try-label restore" aria-label="看原图，返回氢研截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
+     <button type="button" class="turn" aria-label="复核一道题" aria-controls="try-classbee" disabled><img src="assets/work/classbee.png?v=20261227" alt="小伴 ClassBee v24 工作台，八个班级的均分、趋势和待复核数量" width="1440" height="960" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>复核一道题</span></button>
+     <div class="back" id="try-classbee" role="group" aria-label="小伴试卷复核示例" inert hidden>
+      <div class="exercise">
+     <div class="prompt">第 7 题 · 原卷作答 <span>随堂练习</span></div>
+     <div class="answer">3.05 米 = <b>350</b> 厘米</div>
+     <p role="status">这题被打了叉，需要改判吗？</p>
+     <div class="choices"><button data-pick="no">改判正确</button><button data-pick="yes">保留判错</button></div>
+    </div>
+      <button type="button" class="try-label restore" aria-label="看原图，返回小伴截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
      </div>
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>05</span>氢能可研报告工作台</div>
-     <h3 id="title-hydrogen">氢研</h3></div>
+    <div class="project-heading"><div class="project-type"><span>05</span>教师工作台 · 团队项目</div>
+     <h3 id="title-classbee">小伴 ClassBee</h3></div>
     <div class="project-copy">
-     <p>九章报告，上次写完了六章。再打开鄂尔多斯的示例，氢研会<b>保留前六章</b>，从「财务评价」接着写。</p>
-     <p>也可以从头起草。用虚构需求核对大纲、调整小节顺序。九章齐了，就能导出由本地模板生成的 Word 工作稿。</p>
+     <p>6 份示例卷，4 份可以批量确认。另 2 份要对照<b>原卷和批改标记</b>，其中一份满分卷也可能漏标了错题。</p>
+     <p>复核完，6 人里有 3 人答错第 7 题。小伴建议拿一把米尺，讲清楚 3.05 米为什么是 305 厘米。</p>
     </div>
    </div>
   </article>
