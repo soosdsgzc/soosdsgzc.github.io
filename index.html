@@ -554,6 +554,13 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
 .picture-bar h2{font-size:clamp(17px,2vw,22px);margin-right:auto;line-height:1.3}
 #pictures button{display:grid;place-items:center;min-height:44px;min-width:44px;padding:6px;line-height:1.2;font-size:15px;font-weight:700;border-radius:10px}
 #pictures button:is(:hover,:focus-visible){background:var(--sea)}
+#pictures #picture-flow{color:var(--link);border:1.6px solid currentColor;padding:5px 10px;white-space:nowrap}
+#pictures #picture-flow[data-open]{color:var(--ink);background:var(--sun)}
+@media(max-width:410px){
+ .picture-bar h2{font-size:15px}
+ #pictures #picture-flow{font-size:14px;padding-inline:6px}
+ #pictures .picture-bar{gap:4px;padding-inline:6px}
+}
 #pictures #picture-close{border-radius:50%;border:2px solid var(--ink);background:var(--sun)}
 #pictures #picture-close:is(:hover,:focus-visible){background:var(--ink);color:var(--sun)}
 .picture-window{display:flex;position:relative;min-width:0;align-items:center;justify-content:center;height:min(65vw,calc(94dvh - 162px),865px);background:#f0f1ed;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;outline-offset:-5px}
@@ -714,7 +721,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
      <h3 id="title-yunfan">云帆 Work 3.0</h3></div>
     <div class="project-copy">
      <p>「明天去上海两天，拜访客户。」云帆把行程填进<b>出差申请</b>，没说的费用留给你补。工作台还能查制度、办报销、看回执。</p>
-     <p>两天住一晚，预算 1,120 元。试着把市内交通从 120 元改成 100 元，看看新合计。</p>
+     <p>两天住一晚，预算 1,120 元。把市内交通从 120 元改成 100 元，重新核对后才会生成模拟回执。</p>
     </div>
    </div>
   </article>
@@ -737,8 +744,8 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     <div class="project-heading"><div class="project-type"><span>02</span>教师工作台 · 团队项目</div>
      <h3 id="title-classbee">小伴 ClassBee</h3></div>
     <div class="project-copy">
-     <p>老师一次录入 6 份示例卷，先批量确认 4 份，再对照<b>原卷和批改标记</b>复核剩下的 2 份。</p>
-     <p>哪道题值得全班再讲一次？在另一份单元测试里，小伴找出 17 人答错的第 7 题，建议用米尺演示单位换算。</p>
+     <p>6 份示例卷，4 份可以批量确认。另 2 份要对照<b>原卷和批改标记</b>，其中一份满分卷也可能漏标了错题。</p>
+     <p>复核完，6 人里有 3 人答错第 7 题。小伴建议拿一把米尺，讲清楚 3.05 米为什么是 305 厘米。</p>
     </div>
    </div>
   </article>
@@ -764,7 +771,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
      <h3 id="title-qingye">晴野方块</h3></div>
     <div class="project-copy">
      <p>选一只绒尾狐作伴，在湖边采木头，搭一间能看日出的小屋。切到<b>自由创造</b>，就能用无限材料搭屋顶，飞到空中看看全貌。</p>
-     <p>按减号收起任务，潜到湖底看看，左上角会多出一条氧气槽。导出世界，换台电脑也能接着盖。</p>
+     <p>按减号收起任务，潜水时留意左上角的氧气槽。按 Esc 导出世界备份，换台电脑也能接着盖。</p>
     </div>
    </div>
   </article>
@@ -788,7 +795,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     <div class="project-heading"><div class="project-type"><span>04</span>AI Agent 评测工具</div>
      <h3 id="title-spectrum">光谱评测台</h3></div>
     <div class="project-copy">
-     <p>同一组 12 道示例题，初版通过 7 道，修订版通过 <b>10 道</b>。光谱把剩下两道题的扣分原因列了出来。</p>
+     <p>同一组 12 道人工编写的示例题，初版通过 7 道，修订版通过 <b>10 道</b>。还有哪两题没过？</p>
      <p>比如用户改去杭州，助手却沿用上海的差旅标准。把原话、回答和评分依据放在一起，你也可以给它判一次分。</p>
     </div>
    </div>
@@ -816,7 +823,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
      <h3 id="title-hydrogen">氢研</h3></div>
     <div class="project-copy">
      <p>九章报告，上次写完了六章。再打开鄂尔多斯的示例，氢研会<b>保留前六章</b>，从「财务评价」接着写。</p>
-     <p>也可以从头起草。写下地点、工艺和规模，核对大纲，调整小节顺序。九章齐了，就能导出 Word。</p>
+     <p>也可以从头起草。用虚构需求核对大纲、调整小节顺序。九章齐了，就能导出由本地模板生成的 Word 工作稿。</p>
     </div>
    </div>
   </article>
@@ -925,10 +932,11 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
 <dialog id="pictures" aria-labelledby="picture-heading">
  <div class="picture-bar">
   <h2 id="picture-heading"></h2>
+  <button type="button" id="picture-flow" aria-controls="picture-img">看流程</button>
   <button type="button" id="picture-scale" aria-pressed="false">放大</button>
   <button type="button" id="picture-close" aria-label="关闭大图" autofocus><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></button>
  </div>
- <div class="picture-window" tabindex="0" role="region" aria-label="项目实机图，左右滑动或按方向键切换">
+ <div class="picture-window" tabindex="0" role="region" aria-label="项目实机图与流程图，左右滑动或按方向键切换">
   <img id="picture-img" alt="" draggable="false">
  </div>
  <div class="picture-foot">
@@ -1112,37 +1120,48 @@ route();
    ['yunfan','办公工作台','从一句行程开始，也可以直接处理待办、看单据或打开文件。'],
    ['yunfan-skills','七项技能','选出差申请、报销或用印，也可以查制度、分析费用。'],
    ['yunfan-draft','出差草稿','上海两天一晚，往返 600 元、住宿 400 元、市内交通 120 元。'],
-   ['yunfan-review','提交前核对','先核对 1,120 元预算。取消可以继续修改，确认后生成模拟回执。']
+   ['yunfan-review','提交前核对','上海两天一晚，预算 1,120 元。点取消，保留草稿，把市内交通改成 100 元。'],
+   ['yunfan-receipt','我的单据','重新核对后再提交，第一张模拟回执 DEMO-001 的金额为 1,100 元。'],
+   ['yunfan-flow','出差申请流程','费用有变就回到草稿。确认只对当次核对的内容有效，提交后可查模拟回执。']
   ],
   classbee:[
    ['classbee','教师工作台','从班级卡片看最近均分和待复核数量，再决定先处理哪一批。'],
    ['classbee-input','录入试卷','选择示例卷即可开始，无需上传学生资料。'],
    ['classbee-check','对照原卷','6 份卷中有 2 份被标记，老师可以先批量确认其余 4 份。'],
-   ['classbee-ask','讲评建议','另一份单元测试中有 17 人答错第 7 题，小伴建议用米尺演示换算。']
+   ['classbee-flag','满分也要核对','这份示例卷是 100 分、0 道错题。老师仍需对照原卷，核实有没有漏掉的标记。'],
+   ['classbee-result','随堂练习','本次确认 6 份，平均 83.3 分。其中 3 人答错第 7 题，建议先讲小数与单位换算。'],
+   ['classbee-ask','第四单元综合测试','这是另一场测验。已确认 39 份，平均 81.8 分，其中 17 人答错第 7 题。'],
+   ['classbee-flow','试卷复核流程','先批量确认 4 份，再逐张复核 2 份。按这次确认的 6 份试卷统计学情。']
   ],
   qingye:[
    ['qingye','朝露原野','九格物品栏在左下角。右上角能看任务进度，按减号可以收起。'],
    ['qingye-menu','新建世界','从这里新建或导入世界。建议用电脑键盘和鼠标游玩。'],
    ['qingye-partner','选择伙伴','带上绒尾狐，选「和平探索」，从湖边开始第一次冒险。'],
    ['qingye-hud','收起任务','按减号让任务缩成一行，留出视野看风景。按加号或等号，再展开查看。'],
-   ['qingye-dive','潜到湖底','左上角多出来的是氧气槽。按住空格上浮，回到水面换气。']
+   ['qingye-dive','潜到湖底','左上角多出来的是氧气槽。按住空格上浮，回到水面换气。'],
+   ['qingye-import','导入世界','从主菜单导入 JSON 备份，列表会多出一个标有「导入」的副本，原世界也在。'],
+   ['qingye-flow','保存与导入流程','在原浏览器从列表继续。换设备前按 Esc 导出世界备份，在新入口导入。']
   ],
   spectrum:[
    ['spectrum','版本对比','同一组 12 道示例题，初版通过 7 道，修订版通过 10 道。'],
    ['spectrum-issues','问题归因','两道题仍然没过，一道涉及改目的地，另一道涉及文件服务不可用。'],
-   ['spectrum-evidence','答卷证据','用户改去杭州，助手仍沿用上海标准。对照预期，决定是否改判。']
+   ['spectrum-evidence','答卷证据','用户改去杭州，助手仍沿用上海标准。对照预期，写下判断依据。'],
+   ['spectrum-review','人工复核','复核意见单独保存，不改写原始得分。这道题仍然未通过。'],
+   ['spectrum-flow','同题对比流程','先对齐两批的执行条件，再核对每道题的标准和答卷。缺一份答卷，只比 11 题。']
   ],
   hydrogen:[
    ['hydrogen','最近工作','从工作台看见上次停在哪一章。鄂尔多斯示例已完成 6 章，还差 3 章。'],
    ['hydrogen-review','核对需求','换个项目试试。张家口的储运需求写了日配送 5 吨，没写客户，这一项就留作待补充。'],
    ['hydrogen-outline','编辑大纲','先调整章标题，再拖动小节排序。确认后锁定大纲，逐章生成示例正文。'],
    ['hydrogen-resume','从第七章继续','回到鄂尔多斯项目，点击「继续生成剩余 3 章」，保留已写好的前六章。'],
-   ['hydrogen-export','导出 Word','九章齐了，可以下载带目录的 Word 示例工作稿。内容来自本地模板。']
+   ['hydrogen-export','导出 Word','九章齐了，可以下载带目录的 Word 示例工作稿。内容来自本地模板。'],
+   ['hydrogen-flow','报告编制流程','新建报告先确认大纲。接着写时只补剩余章节，也可以单独重做指定的一章。']
   ]
  };
  const dialog=$('#pictures'),stage=$('.picture-window'),img=$('#picture-img'),scale=$('#picture-scale');
  if(!dialog?.showModal)return;
- let shots=[],current=0,opener=null,origin=null;
+ const flow=$('#picture-flow');
+ let shots=[],current=0,lastPhoto=0,opener=null,origin=null;
  function zoom(on,point){
   const rect=img.getBoundingClientRect();
   const fx=point?.detail?(point.clientX-rect.left)/rect.width:.5;
@@ -1158,7 +1177,11 @@ route();
   const [asset,label,detail]=shots[current];
   zoom(false);
   img.alt=label+'。'+detail;
-  img.src='assets/work/'+asset+'.png?v=20261227';
+  const diagram=asset.endsWith('-flow');
+  if(!diagram)lastPhoto=current;
+  flow.textContent=diagram?'看截图':'看流程';
+  flow.toggleAttribute('data-open',diagram);
+  img.src='assets/work/'+asset+(diagram?'.svg':'.png')+'?v=20261227b';
   $('#picture-number').textContent=(current+1)+' / '+shots.length;
   $('#picture-label').textContent=label;
   $('#picture-info').textContent=detail;
@@ -1169,7 +1192,7 @@ route();
   const button=document.createElement('button');
   button.type='button';
   button.className='enlarge';
-  button.setAttribute('aria-label','查看'+title+'的实机大图，共'+items.length+'张');
+  button.setAttribute('aria-label','查看'+title+'的实机图与流程图，共'+items.length+'张');
   button.setAttribute('aria-haspopup','dialog');
   button.setAttribute('aria-controls','pictures');
   button.innerHTML=icon('expand-shot')+'看大图<small>'+items.length+' 张</small>';
@@ -1182,6 +1205,7 @@ route();
   };
   shot.append(button);
  }
+ flow.onclick=()=>show(current===shots.length-1?lastPhoto:shots.length-1);
  $('#picture-close').onclick=()=>dialog.close();
  $('#picture-prev').onclick=()=>show(current-1);
  $('#picture-next').onclick=()=>show(current+1);
