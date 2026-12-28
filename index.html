@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>龚志诚 · AI 产品经理的项目与写作</title>
-<meta name="description" content="龚志诚的项目与写作。用氢研续写可研报告，在晴野方块搭小屋，用云帆 Work 3.0 算差旅费，用光谱评测台给 AI 判分，在小伴 ClassBee 复核试卷。另有「AI大白说」的八篇文章。">
+<meta name="description" content="龚志诚的项目与写作。用有据核对群聊里的承诺，用氢研续写可研报告，在晴野方块搭小屋，用云帆 Work 3.0 算差旅费，用光谱评测台给 AI 判分，在小伴 ClassBee 复核试卷。另有「AI大白说」的八篇文章。">
 <meta property="og:title" content="龚志诚 · AI 产品经理的项目与写作">
-<meta property="og:description" content="做点好用的，也做点好玩的。动手试五个项目，读一篇「AI大白说」。">
+<meta property="og:description" content="做点好用的，也做点好玩的。动手试六个项目，读一篇「AI大白说」。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#061b36">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23205dff' d='M1 31 12 9H21L10 31Z M14 31 25 9H34L23 31Z'/%3E%3Ccircle fill='%23111' cx='33' cy='27' r='5'/%3E%3C/svg%3E">
@@ -421,6 +421,9 @@ button:disabled{opacity:.48;cursor:default}
 .speech+.speech b{color:var(--ink);background:var(--sea)}
 .verdict{gap:clamp(6px,2.65cqw,18px)}
 .verdict .choices{order:1}
+#try-youju .speech b{flex:none;white-space:nowrap}
+#try-youju .choices button{width:44%;white-space:nowrap}
+#try-youju .verdict{gap:clamp(5px,2.1cqw,14px)}
 .verdict[data-result] .fault,.exercise[data-result] .answer b{background:var(--sun)}
 .build{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;min-height:0}
 [data-trial="qingye"] .back{padding:2.5% 5% 4% 2%;background-color:var(--ice);background-image:radial-gradient(rgba(var(--blue-rgb),.25) 1px,transparent 1.5px);background-size:16px 16px}
@@ -707,6 +710,32 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
 <section id="works" aria-labelledby="work-heading"><div class="wrap">
  <div class="title"><span class="eyebrow" lang="en">Selected work</span><h2 class="headline" id="work-heading">精选项目</h2></div>
  <div class="showcase" id="links" tabindex="-1">
+  <article class="project" id="work-youju" aria-labelledby="title-youju">
+   <figure class="shot" data-trial="youju">
+    <div class="sheet">
+     <button type="button" class="turn" aria-label="核对两条原话" aria-controls="try-youju" disabled><img src="assets/work/youju.png?v=20261228" alt="有据核对 4 项任务和 6 条消息，发现邀请审批的上线时间有冲突" width="1392" height="870" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>核对两条原话</span></button>
+     <div class="back" id="try-youju" role="group" aria-label="有据 · 客户回复示例" inert hidden>
+      <div class="verdict">
+       <div class="prompt">邀请审批何时上线？<span>W-02</span></div>
+       <div class="speech"><b>销售</b><span>我昨晚已经跟他们说应该能赶上。</span></div>
+       <div class="speech"><b>负责人</b><span>本期依然不做，请销售纠正之前的时间承诺。</span></div>
+       <div class="choices"><button type="button" data-pick="no">18 日上线</button><button type="button" data-pick="yes">排期后再告知</button></div>
+       <p role="status">客户等着 18 日上线，怎么回？</p>
+      </div>
+      <button type="button" class="try-label restore" aria-label="看原图，返回有据截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
+     </div>
+    </div>
+   </figure>
+   <div class="project-text">
+    <div class="project-heading"><div class="project-type"><span>01</span>NOEMA · 任务核对台</div>
+     <h3 id="title-youju">有据</h3>
+     <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-28T20:09:01+08:00" title="北京时间（UTC+8）">2026-12-28 20:09</time></div></div>
+    <div class="project-copy">
+     <p>邀请审批能在 18 日上线吗？销售说应该能赶上，负责人却说本期不做。对照<b>两条原话</b>，给客户起草一份更正回复。</p>
+     <p>另一条消息同时改了交接人和日期。你可以一起确认，也可以改期或暂缓。处理完 3 条建议，就能导出交接表。</p>
+    </div>
+   </div>
+  </article>
   <article class="project" id="work-hydrogen" aria-labelledby="title-hydrogen">
    <figure class="shot" data-trial="hydrogen">
     <div class="sheet">
@@ -726,7 +755,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>01</span>氢能可研报告工作台</div>
+    <div class="project-heading"><div class="project-type"><span>02</span>氢能可研报告工作台</div>
      <h3 id="title-hydrogen">氢研</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T20:12:39+08:00" title="北京时间（UTC+8）">2026-12-27 20:12</time></div></div>
     <div class="project-copy">
@@ -753,7 +782,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>02</span>单人 3D 沙盒游戏</div>
+    <div class="project-heading"><div class="project-type"><span>03</span>单人 3D 沙盒游戏</div>
      <h3 id="title-qingye">晴野方块</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T19:55:31+08:00" title="北京时间（UTC+8）">2026-12-27 19:55</time></div></div>
     <div class="project-copy">
@@ -778,7 +807,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>03</span>AI 办公工作台</div>
+    <div class="project-heading"><div class="project-type"><span>04</span>AI 办公工作台</div>
      <h3 id="title-yunfan">云帆 Work 3.0</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T19:30:07+08:00" title="北京时间（UTC+8）">2026-12-27 19:30</time></div></div>
     <div class="project-copy">
@@ -804,7 +833,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>04</span>AI Agent 评测工具</div>
+    <div class="project-heading"><div class="project-type"><span>05</span>AI Agent 评测工具</div>
      <h3 id="title-spectrum">光谱评测台</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-21T21:51:53+08:00" title="北京时间（UTC+8）">2026-12-21 21:51</time></div></div>
     <div class="project-copy">
@@ -829,7 +858,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>05</span>教师工作台 · 团队项目</div>
+    <div class="project-heading"><div class="project-type"><span>06</span>教师工作台 · 团队项目</div>
      <h3 id="title-classbee">小伴 ClassBee</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-18T16:09:01+08:00" title="北京时间（UTC+8）">2026-12-18 16:09</time></div></div>
     <div class="project-copy">
@@ -1127,6 +1156,14 @@ route();
 // 大图在本页切换。只加载用户打开的那一张。
 (function projectPictures(){
  const frames={
+  youju:[
+   ['youju','任务核对台','读入 4 项虚构任务和 6 条群聊消息。先看一处承诺冲突，再处理 3 条变更建议。'],
+   ['youju-evidence','核对原话','销售说 18 日应该能赶上，40 分钟后项目负责人要求更正承诺。邀请审批的排期仍然未定。'],
+   ['youju-reply','给客户的回复','草稿说明本期安排和下一步。复制草稿时不带内部依据，是否发送由你决定。'],
+   ['youju-handoff','确认交接','账单导出从林川交给周宁，交付日从 18 日顺延到 19 日。同一条消息里的两个改动一起确认。'],
+   ['youju-report','交接汇报','处理完所有建议，导出任务表和变更说明。任务表第七列保留核对记录。'],
+   ['youju-flow','核对流程','对外承诺有冲突就先查原话。表里的改动由人确认，可以修改、暂缓、否决或撤销。']
+  ],
   yunfan:[
    ['yunfan','办公工作台','从一句行程开始，也可以直接处理待办、看单据或打开文件。'],
    ['yunfan-skills','七项技能','选出差申请、报销或用印，也可以查制度、分析费用。'],
@@ -1192,7 +1229,7 @@ route();
   if(!diagram)lastPhoto=current;
   flow.textContent=diagram?'看截图':'看流程';
   flow.toggleAttribute('data-open',diagram);
-  img.src='assets/work/'+asset+(diagram?'.svg':'.png')+'?v=20261227b';
+  img.src='assets/work/'+asset+(diagram?'.svg':'.png')+(asset.startsWith('youju')?'?v=20261228':'?v=20261227b');
   $('#picture-number').textContent=(current+1)+' / '+shots.length;
   $('#picture-label').textContent=label;
   $('#picture-info').textContent=detail;
@@ -1322,7 +1359,8 @@ route();
   }
  }
  question('.exercise','判断正确。3.05 米是 305 厘米。','再算一次，0.05 米是几厘米？');
- question('.verdict','对，换了城市，差旅标准也要重查。','再看看，报销标准对应哪个城市？');
+ question('#try-youju .verdict','对，先更正承诺，再等排期。','负责人说本期不做，18 日还没定。');
+ question('#try-spectrum .verdict','对，换了城市，差旅标准也要重查。','再看看，报销标准对应哪个城市？');
 
  // 氢研只演示续写。下载的是从公开版导出的同一份虚构报告。
  const draft=$('#resume-draft'),again=$('#restart-draft'),note=$('#chapter-note');
