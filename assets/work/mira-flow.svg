@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 674" width="1200" height="674" role="img" aria-labelledby="t desc">
+<title id="t">映造 MIRA · 从试摆到交付</title>
+<desc id="desc">在线用三款商品试摆六张，下载当前一张。本机审核二十款商品的四十张成片，只改一张就单独复审补发。</desc>
+<rect width="1200" height="674" rx="30" fill="#f5f8fd"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#122d4c">
+<g transform="translate(36 32)">
+<rect width="1128" height="290" rx="23" fill="#e9f1ff"/>
+<rect x="26" y="22" width="155" height="48" rx="24" fill="#235fc9"/>
+<text x="103.5" y="55" text-anchor="middle" font-weight="680" font-size="25" fill="#fff">在线试摆</text>
+<text x="205" y="56" font-weight="690" font-size="29">窗边石台</text>
+<text x="1092" y="55" text-anchor="end" font-size="24" fill="#235fc9">三款商品，试两种比例</text>
+<g transform="translate(26 92)">
+<rect width="336" height="172" rx="17" fill="white"/>
+<text x="21" y="50" font-size="24" font-weight="680" fill="#235fc9">01</text>
+<text x="68" y="51" font-size="29" font-weight="680">摆一摆</text>
+<text x="21" y="98" font-size="23" fill="#3b506b">香氛 · 面霜 · 礼盒</text>
+<text x="21" y="137" font-size="23" fill="#3b506b">切换方图和竖版</text>
+<path d="M343 86h19m-8-8 8 8-8 8" stroke="#235fc9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g transform="translate(396 92)">
+<rect width="336" height="172" rx="17" fill="white"/>
+<text x="21" y="50" font-size="24" font-weight="680" fill="#235fc9">02</text>
+<text x="68" y="51" font-size="29" font-weight="680">检查标签</text>
+<text x="21" y="98" font-size="23" fill="#3b506b">松枝挡字或底部压线</text>
+<text x="21" y="137" font-size="23" fill="#3b506b">移开前景，摆正商品</text>
+<path d="M343 86h19m-8-8 8 8-8 8" stroke="#235fc9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g transform="translate(766 92)">
+<rect width="336" height="172" rx="17" fill="white"/>
+<text x="21" y="50" font-size="24" font-weight="680" fill="#235fc9">03</text>
+<text x="68" y="51" font-size="29" font-weight="680">对照 6 张试样</text>
+<text x="21" y="98" font-size="23" fill="#3b506b">看清两种构图的差异</text>
+<text x="21" y="137" font-size="23" fill="#3b506b">下载当前这 1 张 JPG</text>
+</g>
+</g>
+<g transform="translate(36 352)">
+<rect width="1128" height="290" rx="23" fill="#e5f6f2"/>
+<rect x="26" y="22" width="155" height="48" rx="24" fill="#0b7166"/>
+<text x="103.5" y="55" text-anchor="middle" font-weight="680" font-size="25" fill="#fff">本机交付</text>
+<text x="205" y="56" font-weight="690" font-size="29">批量上新</text>
+<text x="1092" y="55" text-anchor="end" font-size="24" fill="#0b7166">以 20 款练习商品为例</text>
+<g transform="translate(26 92)">
+<rect width="336" height="172" rx="17" fill="white"/>
+<text x="21" y="50" font-size="24" font-weight="680" fill="#0b7166">01</text>
+<text x="68" y="51" font-size="29" font-weight="680">先审 6 张</text>
+<text x="21" y="98" font-size="23" fill="#3b506b">高瓶、矮罐、盒装各 1 款</text>
+<text x="21" y="137" font-size="23" fill="#3b506b">确认后再审其余 34 张</text>
+<path d="M343 86h19m-8-8 8 8-8 8" stroke="#0b7166" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g transform="translate(396 92)">
+<rect width="336" height="172" rx="17" fill="white"/>
+<text x="21" y="50" font-size="24" font-weight="680" fill="#0b7166">02</text>
+<text x="68" y="51" font-size="29" font-weight="680">交付 40 张</text>
+<text x="21" y="98" font-size="23" fill="#3b506b">全部通过后保存完整包</text>
+<text x="21" y="137" font-size="23" fill="#3b506b">20 款 × 2 种比例</text>
+<path d="M343 86h19m-8-8 8 8-8 8" stroke="#0b7166" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g transform="translate(766 92)">
+<rect width="336" height="172" rx="17" fill="white"/>
+<text x="21" y="50" font-size="24" font-weight="680" fill="#0b7166">03</text>
+<text x="68" y="51" font-size="29" font-weight="680">只补发 1 张</text>
+<text x="21" y="98" font-size="23" fill="#3b506b">只改面霜方图的阴影</text>
+<text x="21" y="137" font-size="23" fill="#3b506b">重审这张，保留原包</text>
+</g>
+</g>
+</g></svg>

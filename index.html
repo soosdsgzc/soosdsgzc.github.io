@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>龚志诚 · AI 产品经理的项目与写作</title>
-<meta name="description" content="龚志诚的项目与写作。用有据核对群聊里的承诺，用氢研续写可研报告，在晴野方块搭小屋，用云帆 Work 3.0 算差旅费，用光谱评测台给 AI 判分，在小伴 ClassBee 复核试卷。另有「AI大白说」的八篇文章。">
+<meta name="description" content="龚志诚的项目与写作。用映造 MIRA 试摆商品，用有据核对群聊里的承诺，用氢研续写可研报告，在晴野方块搭小屋，用云帆 Work 3.0 算差旅费，用光谱评测台给 AI 判分，在小伴 ClassBee 复核试卷。另有「AI大白说」的八篇文章。">
 <meta property="og:title" content="龚志诚 · AI 产品经理的项目与写作">
-<meta property="og:description" content="做点好用的，也做点好玩的。动手试六个项目，读一篇「AI大白说」。">
+<meta property="og:description" content="做点好用的，也做点好玩的。动手试七个项目，读一篇「AI大白说」。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#061b36">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23205dff' d='M1 31 12 9H21L10 31Z M14 31 25 9H34L23 31Z'/%3E%3Ccircle fill='%23111' cx='33' cy='27' r='5'/%3E%3C/svg%3E">
@@ -465,6 +465,29 @@ button:disabled{opacity:.48;cursor:default}
  .try-label.restore{right:3%;bottom:-28px}
 }
 
+/* 映造 · 同一组商品的方图和竖版，来自摄影棚练习包 */
+#try-mira{grid-template-columns:minmax(0,1fr) 35%;grid-template-rows:minmax(0,1fr);gap:5%;padding:4% 5% 6% 4%}
+.mira-print{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:100%;min-width:0;min-height:0}
+.mira-print #mira-photo{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border:2px solid var(--ink);box-shadow:3px 4px var(--ink);border-radius:7px;transform:rotate(-2deg)}
+.mira-tools{display:grid;width:100%;max-width:171px;gap:clamp(9px,2.45cqw,18px);padding-bottom:6%}
+#mira-caption{display:grid;text-align:center;gap:.13em;line-height:1.3}
+#mira-caption b{font-size:clamp(18px,4.22cqw,29px)}
+#mira-caption span{font-size:clamp(13px,2.9cqw,17px);color:var(--link);font-variant-numeric:tabular-nums}
+.mira-switch{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2cqw,14px)}
+.mira-switch [data-step="-1"] .icon{transform:rotate(180deg)}
+#try-mira #mira-format{white-space:nowrap;background:var(--sun);font-size:clamp(14px,3.2cqw,19px)}
+#try-mira #mira-format:is(:hover,:focus-visible){background:var(--sea)}
+@container (max-width:379px){
+ #try-mira{grid-template-columns:minmax(0,1fr) max(99px,37%);gap:4%;padding:3% 4.8% 7% 3.5%}
+ .mira-tools{gap:7px;padding-bottom:7px}
+ #mira-caption{line-height:1.1;gap:4px}
+ #mira-caption b{font-size:17px}
+}
+@container (max-width:297px){
+ #try-mira{padding:1% 5% 7% 3.4%}
+ .mira-tools{gap:5px;padding-bottom:5px}
+ #mira-caption span{font-size:12px}
+}
 /* 氢研 · 前六章沿用原稿，后三章逐页补齐 */
 .draft{width:100%;display:grid;gap:clamp(8px,3.4cqw,22px);align-content:center}
 .draft .prompt span{font-weight:750;font-variant-numeric:tabular-nums;font-size:.95em}
@@ -710,6 +733,34 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
 <section id="works" aria-labelledby="work-heading"><div class="wrap">
  <div class="title"><span class="eyebrow" lang="en">Selected work</span><h2 class="headline" id="work-heading">精选项目</h2></div>
  <div class="showcase" id="links" tabindex="-1">
+  <article class="project" id="work-mira" aria-labelledby="title-mira">
+   <figure class="shot" data-trial="mira">
+    <div class="sheet">
+     <button type="button" class="turn" aria-label="对照六张试样" aria-controls="try-mira" disabled><img src="assets/work/mira.png?v=20261229" alt="映造 MIRA 创作首页，提供实景摄影棚、系列出图、活动创作台和批量上新" width="1472" height="920" loading="lazy" decoding="async"><span class="try-label"><svg class="icon" aria-hidden="true"><use href="#tap"/></svg>对照六张试样</span></button>
+     <div class="back" id="try-mira" role="group" aria-label="映造 · 窗边石台试样对照" inert hidden>
+      <div class="mira-print"><img id="mira-photo" src="assets/work/mira-1-sq.webp" width="528" height="528" loading="lazy" decoding="async" alt="山雾香氛的方图，琥珀色高瓶立在窗边石台上"></div>
+      <div class="mira-tools">
+       <output id="mira-caption" aria-live="polite" aria-atomic="true"><b>山雾香氛</b><span>01 / 03 · 方图</span></output>
+       <div class="mira-switch">
+        <button type="button" aria-label="上一款商品" aria-controls="mira-photo" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+        <button type="button" aria-label="下一款商品" aria-controls="mira-photo" data-step="1"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+       </div>
+       <button id="mira-format" type="button" aria-controls="mira-photo">看竖版 3:4</button>
+      </div>
+      <button type="button" class="try-label restore" aria-label="看原图，返回映造截图"><svg class="icon" aria-hidden="true"><use href="#unflip"/></svg>看原图</button>
+     </div>
+    </div>
+   </figure>
+   <div class="project-text">
+    <div class="project-heading"><div class="project-type"><span>01</span>AI 商品创作工作台</div>
+     <h3 id="title-mira">映造 MIRA</h3>
+     <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-29T20:16:36+08:00" title="北京时间（UTC+8）">2026-12-29 20:16</time></div></div>
+    <div class="project-copy">
+     <p>同一枝松针，放在香氛瓶边刚刚好，换成面霜罐却可能挡住标签。切换方图和竖版，对照<b>六张试样</b>，看看哪种摆法更合适。</p>
+     <p>本机工作台能为 20 款商品做 40 张图。只改面霜方图的阴影，就只需重审、补发这一张。</p>
+    </div>
+   </div>
+  </article>
   <article class="project" id="work-youju" aria-labelledby="title-youju">
    <figure class="shot" data-trial="youju">
     <div class="sheet">
@@ -727,7 +778,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>01</span>NOEMA · 任务核对台</div>
+    <div class="project-heading"><div class="project-type"><span>02</span>NOEMA · 任务核对台</div>
      <h3 id="title-youju">有据</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-28T20:09:01+08:00" title="北京时间（UTC+8）">2026-12-28 20:09</time></div></div>
     <div class="project-copy">
@@ -755,7 +806,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>02</span>氢能可研报告工作台</div>
+    <div class="project-heading"><div class="project-type"><span>03</span>氢能可研报告工作台</div>
      <h3 id="title-hydrogen">氢研</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T20:12:39+08:00" title="北京时间（UTC+8）">2026-12-27 20:12</time></div></div>
     <div class="project-copy">
@@ -782,7 +833,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>03</span>单人 3D 沙盒游戏</div>
+    <div class="project-heading"><div class="project-type"><span>04</span>单人 3D 沙盒游戏</div>
      <h3 id="title-qingye">晴野方块</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T19:55:31+08:00" title="北京时间（UTC+8）">2026-12-27 19:55</time></div></div>
     <div class="project-copy">
@@ -807,7 +858,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>04</span>AI 办公工作台</div>
+    <div class="project-heading"><div class="project-type"><span>05</span>AI 办公工作台</div>
      <h3 id="title-yunfan">云帆 Work 3.0</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-27T19:30:07+08:00" title="北京时间（UTC+8）">2026-12-27 19:30</time></div></div>
     <div class="project-copy">
@@ -833,7 +884,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>05</span>AI Agent 评测工具</div>
+    <div class="project-heading"><div class="project-type"><span>06</span>AI Agent 评测工具</div>
      <h3 id="title-spectrum">光谱评测台</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-21T21:51:53+08:00" title="北京时间（UTC+8）">2026-12-21 21:51</time></div></div>
     <div class="project-copy">
@@ -858,7 +909,7 @@ html:has(#pictures[open]){overflow:hidden;scrollbar-gutter:stable}
     </div>
    </figure>
    <div class="project-text">
-    <div class="project-heading"><div class="project-type"><span>06</span>教师工作台 · 团队项目</div>
+    <div class="project-heading"><div class="project-type"><span>07</span>教师工作台 · 团队项目</div>
      <h3 id="title-classbee">小伴 ClassBee</h3>
      <div class="project-updated"><svg class="icon" aria-hidden="true"><use href="#updated-clock"/></svg>更新于 <time datetime="2026-12-18T16:09:01+08:00" title="北京时间（UTC+8）">2026-12-18 16:09</time></div></div>
     <div class="project-copy">
@@ -1156,6 +1207,15 @@ route();
 // 大图在本页切换。只加载用户打开的那一张。
 (function projectPictures(){
  const frames={
+  mira:[
+   ['mira','创作首页','从实景摄影棚进入「窗边石台」。也可以上传一张自己的商品图，先看看适合怎样的布景。'],
+   ['mira-studio','试摆高瓶','以瓶底为基准对齐石台。方图里能看清瓶盖，换成竖版再看看上方留白。'],
+   ['mira-warning','松枝挡住了标签','面霜罐往右下拖，底部压线，松枝遮住标签。点「落回摆放线」，也可以直接移开松枝。'],
+   ['mira-proof','三款商品，六张试样','横向比较高瓶、矮罐和礼盒，纵向对照方图与竖版。试摆页可以下载选中的一张 JPG。'],
+   ['mira-review','本机批量审稿','先确认三款的六张试样，再审其余 17 款的 34 张。全部通过后，保存 40 张成片的完整包。'],
+   ['mira-delivery','只补发一张','把面霜方图的阴影从 89% 调到 49%，单独复审、补发。原完整包仍能从记录里下载。'],
+   ['mira-flow','从试摆到交付','在线试摆可以换图、调整构图、导出当前成片。本机还能整批审稿，按上次交付记录补发变化。']
+  ],
   youju:[
    ['youju','任务核对台','读入 4 项虚构任务和 6 条群聊消息。先看一处承诺冲突，再处理 3 条变更建议。'],
    ['youju-evidence','核对原话','销售说 18 日应该能赶上，40 分钟后项目负责人要求更正承诺。邀请审批的排期仍然未定。'],
@@ -1229,7 +1289,7 @@ route();
   if(!diagram)lastPhoto=current;
   flow.textContent=diagram?'看截图':'看流程';
   flow.toggleAttribute('data-open',diagram);
-  img.src='assets/work/'+asset+(diagram?'.svg':'.png')+(asset.startsWith('youju')?'?v=20261228':'?v=20261227b');
+  img.src='assets/work/'+asset+(diagram?'.svg':'.png')+(asset.startsWith('mira')?'?v=20261229':asset.startsWith('youju')?'?v=20261228':'?v=20261227b');
   $('#picture-number').textContent=(current+1)+' / '+shots.length;
   $('#picture-label').textContent=label;
   $('#picture-info').textContent=detail;
@@ -1324,6 +1384,30 @@ route();
    if(e.key==='Escape'&&!back.inert){e.preventDefault();flip(false)}
   });
  }
+ // 映造的三款商品共用一组构图，切换商品时保留所选画幅。
+ const mira=$('#try-mira'),photo=$('#mira-photo'),formatBtn=$('#mira-format');
+ const items=[['山雾香氛','琥珀色高瓶'],['栖木面霜','白色矮罐'],['冬杉礼盒','松绿色礼盒']];
+ let sku=0,portrait=false;
+ const sample=(i,tall)=>'assets/work/mira-'+(i+1)+(tall?'-pt':'-sq')+'.webp';
+ const renderMira=()=>{
+  const [name,shape]=items[sku],format=portrait?'竖版':'方图';
+  photo.height=portrait?704:528;
+  photo.alt=name+'的'+format+'，'+shape+'立在窗边石台上';
+  photo.src=sample(sku,portrait);
+  $('#mira-caption b').textContent=name;
+  $('#mira-caption span').textContent=String(sku+1).padStart(2,'0')+' / 03 · '+format;
+  formatBtn.textContent=portrait?'看方图 1:1':'看竖版 3:4';
+ };
+ const changeMira=step=>{sku=(sku+step+items.length)%items.length;renderMira()};
+ for(const button of mira.querySelectorAll('[data-step]'))button.onclick=()=>changeMira(Number(button.dataset.step));
+ formatBtn.onclick=()=>{portrait=!portrait;renderMira()};
+ mira.addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowLeft'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();changeMira(e.key==='ArrowRight'?1:-1);
+ });
+ $('#work-mira .turn').addEventListener('click',()=>{
+  items.forEach((_,i)=>[false,true].forEach(tall=>{const img=new Image();img.src=sample(i,tall)}));
+ },{once:true});
  const bill=$('.bill'),days=$('#stay'),room=$('#room'),total=$('#total'),fare=$('#fare');
  const steppers=[...bill.querySelectorAll('[data-add]')];
  const money=n=>'¥'+n.toLocaleString('en-US');
